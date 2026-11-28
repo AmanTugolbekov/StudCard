@@ -16,3 +16,5 @@ next-env.d.ts
 coverage
 uploads
 *.local.db
+
+.vercel
