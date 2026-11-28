@@ -127,23 +127,126 @@ button::before {
   position: sticky;
   top: 12px;
   z-index: 20;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   gap: 12px;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
   border-radius: var(--glass-radius);
   padding: 12px 14px;
   margin-bottom: 24px;
   background: rgb(255 255 255 / 0.16);
   color: var(--fg);
-  overflow: clip;
+  overflow: visible;
 }
 
 .nav a { font-weight: 500; }
-.nav > a { font-weight: 700; }
-.nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
-.nav-links a { padding: 4px 2px; }
+.nav-brand {
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* Desktop: hide toggle, render links as a single row. */
+.nav-menu { display: contents; }
+.nav-toggle { display: none; }
+.nav-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.nav-links a {
+  padding: 8px 6px;
+  border-radius: 10px;
+  min-height: var(--target);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.nav-links a:hover { background: rgb(255 255 255 / 0.18); }
+
+/* Mobile: logo + hamburger on first row; links in a separate dropdown, never mixed. */
+@media (max-width: 720px) {
+  .nav {
+    top: 8px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 10px 12px;
+    border-radius: 20px;
+  }
+
+  .nav-brand {
+    font-size: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .nav-menu {
+    display: block;
+    position: relative;
+    justify-self: end;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--target);
+    min-width: 72px;
+    padding: 8px 12px;
+    border: 1px solid rgb(255 255 255 / var(--glass-border-alpha));
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / var(--glass-bg-alpha));
+    color: var(--fg);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .nav-toggle::-webkit-details-marker { display: none; }
+  .nav-toggle::marker { content: ""; }
+  .nav-menu[open] .nav-toggle { background: rgb(255 255 255 / 0.24); }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: max-content;
+    min-width: 220px;
+    max-width: calc(100vw - 32px);
+    padding: 8px;
+    border: 1px solid rgb(255 255 255 / var(--glass-border-alpha));
+    border-radius: 18px;
+    background: rgb(255 255 255 / 0.72);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+
+  .nav-menu[open] .nav-links { display: flex; }
+
+  .nav-links a {
+    display: flex;
+    width: 100%;
+    min-height: var(--target);
+    padding: 10px 12px;
+    border-radius: 12px;
+    white-space: normal;
+  }
+
+  .nav-links a:hover { background: rgb(255 255 255 / 0.22); }
+}
 
 h1 {
   font-size: clamp(1.55rem, 4vw, 2.25rem);
@@ -354,7 +457,8 @@ code {
   .button,
   button,
   .glass-clear,
-  .card {
+  .card,
+  .nav-links {
     background: var(--surface-strong);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -368,7 +472,8 @@ code {
   .button,
   button,
   .glass-clear,
-  .card {
+  .card,
+  .nav-links {
     background: var(--surface-strong);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -387,7 +492,8 @@ code {
   .button,
   button,
   .glass-clear,
-  .card {
+  .card,
+  .nav-links {
     background: var(--surface-strong);
     border-color: currentColor;
     box-shadow: none;
@@ -406,7 +512,8 @@ code {
   button,
   .glass-clear,
   .card,
-  .badge {
+  .badge,
+  .nav-links {
     background: Canvas;
     color: CanvasText;
     border: 1px solid CanvasText;
