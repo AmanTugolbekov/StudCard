@@ -1,0 +1,16 @@
+import Link from "next/link";
+
+export default function Nav() {
+  return (
+    <nav className="nav">
+      <Link href="/" style={{ fontWeight: 600 }}>Student Card</Link>
+      <div className="nav-links">
+        <Link href="/partners">Партнёры</Link>
+        <Link href="/dashboard">Карта</Link>
+        <Link href="/partner">Партнёр</Link>
+        <Link href="/admin">Админ</Link>
+        <Link href="/login">Войти</Link>
+      </div>
+    </nav>
+  );
+}
