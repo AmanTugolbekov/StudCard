@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import { api } from "@/lib/client";
@@ -10,6 +10,12 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const [googleError, setGoogleError] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setGoogleError(params.get("google_error") ?? "");
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -30,6 +36,7 @@ export default function LoginPage() {
         <h1>Войти</h1>
         {done ? <p className="ok">Вход выполнен.</p> : null}
         {error ? <p className="err">{error}</p> : null}
+        {googleError ? <p className="err">Google auth: {googleError}</p> : null}
         <form onSubmit={onSubmit}>
           <div className="field">
             <label>Email</label>
@@ -41,6 +48,12 @@ export default function LoginPage() {
           </div>
           <button type="submit">Войти</button>
         </form>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "14px 0" }}>
+          <span style={{ height: 1, flex: 1, background: "var(--border)" }} />
+          <span className="small muted">или</span>
+          <span style={{ height: 1, flex: 1, background: "var(--border)" }} />
+        </div>
+        <a className="button secondary" style={{ width: "100%" }} href="/api/auth/google?intent=login">Continue with Google</a>
         <p className="small muted" style={{ marginTop: 12 }}>
           <Link href="/register/student">Регистрация студента</Link> · <Link href="/register/partner">Регистрация партнёра</Link>
         </p>

@@ -64,6 +64,24 @@ npm run dev
 
 Admin seed: `ADMIN_EMAIL` + `ADMIN_PASSWORD`. В production обязательно задать сильный `ADMIN_PASSWORD` и не коммитить `.env`.
 
+## Google auth
+
+Опциональный Google OAuth 2.0 для входа и регистрации студента/партнёра.
+
+Нужно создать OAuth 2.0 Web application в Google Cloud и задать env:
+
+```bash
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+GOOGLE_REDIRECT_URI=https://your-domain/api/auth/google/callback
+```
+
+Authorized redirect URI в Google Cloud должен совпадать с `GOOGLE_REDIRECT_URI`. Если переменная не задана, используется `APP_URL + /api/auth/google/callback`. Без `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` кнопки `Continue with Google` показываются, но OAuth не настроен.
+
+Google-регистрация создаёт аккаунт `pending`; студент/партнёр всё равно проходит проверку администратора. Для студента нужно отдельно загрузить студенческий документ. Google `email_verified=true` обязателен.
+
+Миграции: `migrations/001_init.sql`, `migrations/002_google_auth.sql`; запуск `npm run migrate` применяет все `.sql` по порядку.
+
 ## Оплата подписки в MVP
 
 Платёжный провайдер не подключён. Студент уведомляет об оплате; администратор подтверждает оплату; система активирует подписку и карту. Цена настраивается админом / `SUBSCRIPTION_PRICE`.

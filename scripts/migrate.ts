@@ -1,10 +1,14 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { pool } from "../src/lib/db";
 
 async function main() {
-  const sql = await readFile(new URL("../migrations/001_init.sql", import.meta.url), "utf8");
-  await pool.query(sql);
-  console.log("Migrations applied: 001_init.sql");
+  const dir = new URL("../migrations/", import.meta.url);
+  const files = (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort();
+  for (const file of files) {
+    const sql = await readFile(new URL(file, dir), "utf8");
+    await pool.query(sql);
+    console.log(`Migration applied: ${file}`);
+  }
   await pool.end();
 }
 
