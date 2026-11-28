@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Nav() {
   return (
-    <nav className="nav">
+    <nav className="nav glass" aria-label="Основная навигация">
       <Link href="/" style={{ fontWeight: 600 }}>Student Card</Link>
       <div className="nav-links">
         <Link href="/partners">Партнёры</Link>
