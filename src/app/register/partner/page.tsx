@@ -14,15 +14,6 @@ export default function RegisterPartnerPage() {
 
   function set<K extends keyof typeof form>(k: K, v: (typeof form)[K]) { setForm((f) => ({ ...f, [k]: v })); }
 
-  function startGoogleRegistration() {
-    setError("");
-    if (!form.consent) {
-      setError("Нужно согласие на обработку персональных данных.");
-      return;
-    }
-    window.location.assign(`/api/auth/google?intent=partner&consent=1&next=${encodeURIComponent("/partner")}`);
-  }
-
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -58,12 +49,6 @@ export default function RegisterPartnerPage() {
           <div className="field"><label><input type="checkbox" required onChange={(e) => set("consent", e.target.checked)} /> Согласен(а) на обработку персональных данных</label></div>
           <button type="submit">Зарегистрироваться</button>
         </form>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "14px 0" }}>
-          <span style={{ height: 1, flex: 1, background: "var(--border)" }} />
-          <span className="small muted">или</span>
-          <span style={{ height: 1, flex: 1, background: "var(--border)" }} />
-        </div>
-        <button type="button" className="secondary" style={{ width: "100%" }} onClick={startGoogleRegistration}>Continue with Google</button>
       </section>
     </main>
   );
