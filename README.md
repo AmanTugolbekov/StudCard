@@ -80,7 +80,11 @@ Authorized redirect URI в Google Cloud должен совпадать с `GOOG
 
 Google-регистрация создаёт аккаунт `pending`; студент/партнёр всё равно проходит проверку администратора. Для студента нужно отдельно загрузить студенческий документ. Google `email_verified=true` обязателен.
 
-Миграции: `migrations/001_init.sql`, `migrations/002_google_auth.sql`, `migrations/003_demo_bishkek_partners.sql`; запуск `npm run migrate` применяет все `.sql` по порядку.
+Миграции: `migrations/001_init.sql`, `migrations/002_google_auth.sql`, `migrations/003_demo_bishkek_partners.sql`, `migrations/004_bishkek_universities.sql`; запуск `npm run migrate` применяет все `.sql` по порядку.
+
+## Университеты Бишкека
+
+`migrations/004_bishkek_universities.sql` добавляет список вузов Бишкека в `universities`, `city='Bishkek'`, `country='Kyrgyzstan'`. `/api/universities` отдаёт активные университеты; регистрация студента использует этот список. Источник: Wikipedia `Category:Universities_in_Bishkek`. Страницы людей из категории не добавляются. `npm run migrate` применяет миграцию.
 
 ## Demo-данные партнёров Бишкека
 
