@@ -80,7 +80,13 @@ Authorized redirect URI в Google Cloud должен совпадать с `GOOG
 
 Google-регистрация создаёт аккаунт `pending`; студент/партнёр всё равно проходит проверку администратора. Для студента нужно отдельно загрузить студенческий документ. Google `email_verified=true` обязателен.
 
-Миграции: `migrations/001_init.sql`, `migrations/002_google_auth.sql`; запуск `npm run migrate` применяет все `.sql` по порядку.
+Миграции: `migrations/001_init.sql`, `migrations/002_google_auth.sql`, `migrations/003_demo_bishkek_partners.sql`; запуск `npm run migrate` применяет все `.sql` по порядку.
+
+## Demo-данные партнёров Бишкека
+
+`migrations/003_demo_bishkek_partners.sql` добавляет **fictional demo companies in Bishkek**, demo products и demo discounts для показа `/partners`. Данные помечены `(demo)` / `DEMO ONLY`, **не являются реальными предложениями партнёров**, не содержат реальные ИНН/контакты; `verification_status='verified'` только для демонстрации. Для production удалить демо-данные и подтвердить реальные скидки с компаниями.
+
+Добавлена таблица `products` и `discounts.product_id`. `GET /api/partners` возвращает `partners`, `products`, `discounts`.
 
 ## Оплата подписки в MVP
 
